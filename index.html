@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>SRI MANIKANTA FLOWER DECORATION</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:'Montserrat',sans-serif;
+background:#fff0f5;
+}
+
+h1,h2,h3{
+font-family:'Playfair Display',serif;
+}
+
+header{
+background:linear-gradient(90deg,#ff4da6,#ff66cc);
+color:white;
+text-align:center;
+padding:15px;
+position:relative;
+}
+
+.language{
+position:absolute;
+top:15px;
+right:20px;
+}
+
+.language button{
+margin:2px;
+padding:5px 10px;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+nav{
+display:flex;
+justify-content:center;
+background:#cc0066;
+}
+
+nav a{
+color:white;
+padding:12px 20px;
+text-decoration:none;
+}
+
+nav a:hover{
+background:#ff3399;
+}
+
+.hero{
+background:url("https://images.unsplash.com/photo-1519741497674-611481863552") center/cover;
+height:350px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+color:white;
+text-shadow:2px 2px 5px black;
+}
+
+.hero button{
+padding:10px 20px;
+background:#25D366;
+border:none;
+color:white;
+font-size:16px;
+cursor:pointer;
+border-radius:6px;
+}
+
+section{
+padding:40px;
+text-align:center;
+}
+
+.categoriesGrid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+gap:15px;
+max-width:900px;
+margin:auto;
+}
+
+.category{
+background:white;
+padding:18px;
+border-radius:12px;
+cursor:pointer;
+box-shadow:0 2px 10px rgba(0,0,0,0.15);
+font-weight:500;
+transition:0.3s;
+}
+
+.category:hover{
+transform:scale(1.05);
+background:#ffe6f2;
+}
+
+.sub{
+display:none;
+margin-top:15px;
+}
+
+.gallery{
+display:flex;
+flex-wrap:wrap;
+gap:15px;
+justify-content:center;
+}
+
+.card{
+background:white;
+padding:10px;
+border-radius:10px;
+box-shadow:0 2px 10px rgba(0,0,0,0.2);
+}
+
+.card img{
+width:220px;
+height:160px;
+object-fit:cover;
+border-radius:8px;
+}
+
+button{
+margin:3px;
+padding:6px 10px;
+border:none;
+background:#ff4da6;
+color:white;
+border-radius:5px;
+cursor:pointer;
+}
+
+footer{
+background:#cc0066;
+color:white;
+padding:20px;
+text-align:center;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<h2 id="title">🌸 SRI MANIKANTA FLOWER DECORATION</h2>
+
+<p id="owner">
+Owner: Nakka Srinivasarao |
+Phone: 9676192425
+</p>
+
+<div class="language">
+<button onclick="setLang('en')">EN</button>
+<button onclick="setLang('te')">తెలుగు</button>
+<button onclick="setLang('hi')">हिंदी</button>
+</div>
+
+</header>
+
+<nav>
+<a href="#">Home</a>
+<a href="#categories">Categories</a>
+<a href="#gallery">Gallery</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<div class="hero">
+
+<h1 id="heroTitle">Elegant Flower Decorations</h1>
+<p id="heroSub">For Weddings & Special Events</p>
+
+<button onclick="window.open('https://wa.me/919676192425')">
+Book via WhatsApp
+</button>
+
+</div>
+
+<section id="categories">
+
+<h2 id="eventTitle">Event Categories</h2>
+
+<div class="categoriesGrid">
+
+<div class="category" onclick="openGallery('birthday')" id="birthday">Birthday</div>
+
+<div class="category" onclick="toggle('marriage')" id="marriageMain">Marriage</div>
+
+<div class="category" onclick="openGallery('lightings')" id="lightings">Lightings</div>
+
+<div class="category" onclick="openGallery('pulajadalu')" id="pula">Pula Jadalu</div>
+
+<div class="category" onclick="toggle('baby')" id="babyMain">Baby</div>
+
+<div class="category" onclick="openGallery('halfsaree')" id="half">Half Saree</div>
+
+<div class="category" onclick="openGallery('entrance')" id="entrance">Entrance</div>
+
+<div class="category" onclick="openGallery('stage')" id="stage">Stage Decoration</div>
+
+</div>
+
+<div id="marriage" class="sub categoriesGrid">
+
+<div class="category" onclick="openGallery('haldi')" id="haldi">Haldi</div>
+
+<div class="category" onclick="openGallery('reception')" id="reception">Reception</div>
+
+<div class="category" onclick="openGallery('pellikuthuru')" id="pellikuthuru">Pellikuthuru</div>
+
+<div class="category" onclick="openGallery('marriage_main')" id="marriageSub">Marriage</div>
+
+<div class="category" onclick="openGallery('car')" id="car">Car Decoration</div>
+
+</div>
+
+<div id="baby" class="sub categoriesGrid">
+
+<div class="category" onclick="openGallery('babyshower')" id="babyShower">Baby Shower</div>
+<div class="category" onclick="openGallery('annaprasana')" id="annaprasana">Annaprasana</div>
+
+</div>
+
+</section>
+
+<section id="gallery">
+
+<h2>Gallery</h2>
+
+<button onclick="adminLogin()">Admin Login</button>
+
+<div id="adminPanel" style="display:none">
+
+<input type="file" id="upload">
+
+<select id="categorySelect">
+
+<option value="birthday">Birthday</option>
+<option value="haldi">Haldi</option>
+<option value="reception">Reception</option>
+<option value="pellikuthuru">Pellikuthuru</option>
+<option value="marriage_main">Marriage</option>
+<option value="car">Car Decoration</option>
+<option value="babyshower">Baby Shower</option>
+<option value="annaprasana">Annaprasana</option>
+<option value="halfsaree">Half Saree</option>
+<option value="lightings">Lightings</option>
+<option value="pulajadalu">Pula Jadalu</option>
+<option value="entrance">Entrance</option>
+<option value="stage">Stage Decoration</option>
+
+</select>
+
+<button onclick="addImage()">Add Image</button>
+
+</div>
+
+<div class="gallery" id="galleryContainer"></div>
+
+</section>
+
+<footer id="contact">
+
+<p>SRI MANIKANTA FLOWER DECORATION</p>
+<p>Phone: 9676192425</p>
+
+</footer>
+
+<script>
+
+let currentCategory="";
+let isAdmin=false;
+const ADMIN_PASSWORD="9676192425";
+
+function adminLogin(){
+let pass=prompt("Enter Admin Password");
+if(pass===ADMIN_PASSWORD){
+isAdmin=true;
+document.getElementById("adminPanel").style.display="block";
+alert("Admin logged in");
+}else{
+alert("Wrong password");
+}
+}
+
+function toggle(id){
+let el=document.getElementById(id);
+el.style.display = el.style.display=="grid" ? "none":"grid";
+}
+
+function openGallery(cat){
+currentCategory=cat;
+displayImages();
+document.getElementById("gallery").scrollIntoView({behavior:"smooth"});
+}
+
+function addImage(){
+let file=document.getElementById("upload").files[0];
+let cat=document.getElementById("categorySelect").value;
+if(!file){ alert("Select image first"); return; }
+
+let reader=new FileReader();
+reader.onload=function(){
+let imgs=JSON.parse(localStorage.getItem(cat)) || [];
+imgs.push(reader.result);
+localStorage.setItem(cat,JSON.stringify(imgs));
+if(currentCategory==cat){ displayImages(); }
+};
+reader.readAsDataURL(file);
+}
+
+function displayImages(){
+let container=document.getElementById("galleryContainer");
+container.innerHTML="";
+let imgs=JSON.parse(localStorage.getItem(currentCategory)) || [];
+
+imgs.forEach((img,i)=>{
+let div=document.createElement("div");
+div.className="card";
+
+let deleteBtn=isAdmin ? `<button onclick="deleteImg(${i})">Delete</button>` : "";
+
+div.innerHTML=`
+<img src="${img}">
+<br>
+<button onclick="downloadImg('${img}')">Download</button>
+<button onclick="shareImg('${img}')">Share</button>
+<button onclick="maxImg('${img}')">Maximize</button>
+${deleteBtn}
+`;
+
+container.appendChild(div);
+});
+}
+
+function deleteImg(i){
+let imgs=JSON.parse(localStorage.getItem(currentCategory));
+imgs.splice(i,1);
+localStorage.setItem(currentCategory,JSON.stringify(imgs));
+displayImages();
+}
+
+function downloadImg(src){
+let a=document.createElement("a");
+a.href=src;
+a.download="image";
+a.click();
+}
+
+function maxImg(src){
+let w=window.open("");
+w.document.write("<img src='"+src+"' style='width:100%'>");
+}
+
+/* ✅ GLOBAL SHARE UPDATED */
+function shareImg(src){
+
+let text = encodeURIComponent("Check this decoration: " + src);
+
+// Create popup box
+let shareBox = document.createElement("div");
+
+shareBox.style.position="fixed";
+shareBox.style.top="50%";
+shareBox.style.left="50%";
+shareBox.style.transform="translate(-50%,-50%)";
+shareBox.style.background="white";
+shareBox.style.padding="20px";
+shareBox.style.borderRadius="10px";
+shareBox.style.boxShadow="0 0 15px rgba(0,0,0,0.3)";
+shareBox.style.zIndex="9999";
+shareBox.style.textAlign="center";
+
+shareBox.innerHTML = `
+<h3>Share</h3>
+
+<button onclick="window.open('https://wa.me/?text=${text}')">WhatsApp</button><br>
+
+<button onclick="window.open('https://www.facebook.com/sharer/sharer.php?u=${src}')">Facebook</button><br>
+
+<button onclick="window.open('https://twitter.com/intent/tweet?url=${src}')">Twitter</button><br>
+
+<button onclick="window.open('https://t.me/share/url?url=${src}&text=${text}')">Telegram</button><br>
+
+<button onclick="window.open('mailto:?subject=Decoration Image&body=${text}')">Email</button><br>
+
+<button onclick="copyLink('${src}')">Copy Link</button><br><br>
+
+<button onclick="this.parentElement.remove()">Close</button>
+`;
+
+document.body.appendChild(shareBox);
+
+}
+
+// Copy link function
+function copyLink(src){
+navigator.clipboard.writeText(src);
+alert("Link copied!");
+}
+
+/* LANGUAGE (UNCHANGED) */
+
+function setLang(lang){
+
+let t = {
+
+en:{
+heroTitle:"Elegant Flower Decorations",
+heroSub:"For Weddings & Special Events",
+eventTitle:"Event Categories",
+
+birthday:"Birthday",
+marriage:"Marriage",
+lightings:"Lightings",
+pula:"Pula Jadalu",
+baby:"Baby",
+half:"Half Saree",
+entrance:"Entrance",
+stage:"Stage Decoration",
+
+haldi:"Haldi",
+reception:"Reception",
+pellikuthuru:"Pellikuthuru",
+marriageSub:"Marriage",
+car:"Car Decoration",
+
+babyShower:"Baby Shower",
+annaprasana:"Annaprasana"
+},
+
+te:{
+heroTitle:"అందమైన పూల అలంకరణలు",
+heroSub:"పెళ్లిళ్లు మరియు ప్రత్యేక కార్యక్రమాల కోసం",
+eventTitle:"ఈవెంట్ వర్గాలు",
+
+birthday:"పుట్టినరోజు",
+marriage:"వివాహం",
+lightings:"లైటింగ్స్",
+pula:"పూల జడలు",
+baby:"బేబీ",
+half:"హాఫ్ సారీ",
+entrance:"ఎంట్రన్స్",
+stage:"స్టేజ్ అలంకరణ",
+
+haldi:"హల్దీ",
+reception:"రిసెప్షన్",
+pellikuthuru:"పెళ్లికూతురు",
+marriageSub:"వివాహం",
+car:"కారు అలంకరణ",
+
+babyShower:"బేబీ షవర్",
+annaprasana:"అన్నప్రాశన"
+},
+
+hi:{
+heroTitle:"सुंदर फूल सजावट",
+heroSub:"शादियों और विशेष कार्यक्रमों के लिए",
+eventTitle:"कार्यक्रम श्रेणियाँ",
+
+birthday:"जन्मदिन",
+marriage:"शादी",
+lightings:"लाइटिंग",
+pula:"फूल जड़ा",
+baby:"बेबी",
+half:"हाफ साड़ी",
+entrance:"प्रवेश",
+stage:"स्टेज सजावट",
+
+haldi:"हल्दी",
+reception:"रिसेप्शन",
+pellikuthuru:"दुल्हन समारोह",
+marriageSub:"विवाह",
+car:"कार सजावट",
+
+babyShower:"बेबी शॉवर",
+annaprasana:"अन्नप्राशन"
+}
+
+};
+
+// Top text
+document.getElementById("heroTitle").innerText = t[lang].heroTitle;
+document.getElementById("heroSub").innerText = t[lang].heroSub;
+document.getElementById("eventTitle").innerText = t[lang].eventTitle;
+
+// Main categories
+document.getElementById("birthday").innerText = t[lang].birthday;
+document.getElementById("marriageMain").innerText = t[lang].marriage;
+document.getElementById("lightings").innerText = t[lang].lightings;
+document.getElementById("pula").innerText = t[lang].pula;
+document.getElementById("babyMain").innerText = t[lang].baby;
+document.getElementById("half").innerText = t[lang].half;
+document.getElementById("entrance").innerText = t[lang].entrance;
+document.getElementById("stage").innerText = t[lang].stage;
+
+// Sub categories
+document.getElementById("haldi").innerText = t[lang].haldi;
+document.getElementById("reception").innerText = t[lang].reception;
+document.getElementById("pellikuthuru").innerText = t[lang].pellikuthuru;
+document.getElementById("marriageSub").innerText = t[lang].marriageSub;
+document.getElementById("car").innerText = t[lang].car;
+
+document.getElementById("babyShower").innerText = t[lang].babyShower;
+document.getElementById("annaprasana").innerText = t[lang].annaprasana;
+
+}
+
+</script>
+
+</body>
+</html>
